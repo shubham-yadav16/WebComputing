@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>New</h1>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam facere aut
+      dolorem pariatur ex exercitationem maiores corrupti dignissimos odio
+      quibusdam odit quod porro expedita, ad laborum perferendis animi,
+      asperiores ipsam.
+    </p>
+    <button id="btn">Click me</button>
+    <script>
+      function makeChanges() {
+        document.querySelector("p").innerHTML = "new para after btn";
+      }
+      let btn = document.getElementById("btn");
+      btn.addEventListener("mouseover", makeChanges);
+
+      btn.addEventListener("mouseout", function (event) {
+        console.log(event);
+        console.log("Event type");
+        document.querySelector("p").innerHTML = "new para 1 after btn";
+      });
+    </script>
+  </body>
+</html>

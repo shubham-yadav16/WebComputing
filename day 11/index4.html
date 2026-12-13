@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Random User Generator</h1>
+    <button id="btn">Get Random User</button>
+    <div id="user_details">
+      <p>User details will appear here</p>
+    </div>
+    <script>
+      let btn = document.getElementById("btn");
+      btn.addEventListener("click", function () {
+        fetch("https://randomuser.me/api/")
+
+        //   .then((response) => response.json())
+        //   .then((data) => {
+        //     let user = data.results[0];
+        //     let userDetailsDiv = document.getElementById("user_details");
+        //     userDetailsDiv.innerHTML = `
+        //                 <p>Name: ${user.name.first} ${user.name.last}</p>
+        //                 <p>Email: ${user.email}</p>
+        //                 <p>Location: ${user.location.city}, ${user.location.country}</p>
+        //                 <img src="${user.picture.medium}" alt="User Picture">
+        //             `;
+        //   })
+        //   .catch((error) => console.error("Error fetching user:", error));
+
+        .then(function (response) {
+            return(response.json());
+        }
+        .then(function (data) {
+            let user = data.results[0];
+            console.log(user);
+
+            let userDetailsDiv = document.getElementById("user_details");
+            userDetailsDiv.innerHTML = `
+                        <p>Name: ${user.name.first} ${user.name.last}</p>
+                        <p>Email: ${user.email}</p>
+                        <p>Location: ${user.location.city}, ${user.location.country}</p>
+                        <img src="${user.picture.medium}" alt="User Picture">
+                    `;
+        }
+        .catch(function (error) {
+            console.error("Error fetching user:", error);
+        }
+        )
+      )
+    </script>
+  </body>
+</html>

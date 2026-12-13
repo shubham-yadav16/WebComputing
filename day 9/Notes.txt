@@ -1,0 +1,56 @@
+
+# 1. Initialize a new Git repository
+git init
+
+# 2. Check the status of files
+git status
+
+# 3. Add a specific file to the staging area
+git add style.css
+
+# 4. Add all files to the staging area
+git add .
+
+# 5. Commit changes with a message
+git commit -m "Added HTML and CSS practice"
+
+# 6. Upload local commits to GitHub
+git push origin main
+
+# 7. Download and integrate the latest changes from GitHub
+git pull origin main
+
+# 8. Download changes from remote repository without merging
+git fetch origin
+
+# 9. Create a new branch and switch to it
+git checkout -b dev
+
+# 10. Switch to an existing branch
+git checkout main
+
+# 11. Merge dev branch into the current branch
+git merge dev
+
+# 12. Remove a file from the staging area but keep its changes
+git restore --staged style.css
+
+# 13. Undo the last commit (default mixed reset)
+git reset HEAD~1
+
+# 14. Discard uncommitted changes made to a file
+git checkout -- style.css
+
+# 15. Display Git configuration settings
+git config --list
+
+# 16. Check all available branches
+git branch
+
+# 17. Display commit history
+git log
+
+# 18. Clone an existing GitHub repository
+git clone <repository-url>
+
+also Practiced some command in GUI
